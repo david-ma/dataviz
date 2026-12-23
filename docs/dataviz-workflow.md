@@ -35,18 +35,19 @@ Thalia binary light/dark: `theme-boot` + `theme-toggle binary=true` in wrappers/
 
 ## Preview PNGs
 
-```bash
-# Operator installs once:
-bun add -d playwright
-bunx playwright install chromium
+Prefer **no extra dependencies**. Homepage thumbs are just files under `public/images/` matching each post’s `image` field.
 
-# Site must be running, then:
-bun run preview:png georgia
-bun run preview:png --missing
-bun run preview:png --all
-```
+**Preferred (manual / Chart-native):**
 
-Writes `public/images/<file>` matching each post’s `image` field. Backfill existing production thumbs with curl if needed (see `docs/2026-09-05_homepage-grid-themes.md`).
+1. Open the post in a normal browser.
+2. Either take a cropped screenshot, or use Chart’s download control / `exportPNG()` (SVG is rasterised via the browser canvas API; canvas renderer exports directly).
+3. Save as `public/images/<shortname>.png`.
+
+Drawing with `renderer: 'canvas'` does not by itself give a CLI PNG — Bun/Node still need a raster backend. The lightweight path is “render in the browser you already have,” not headless Chromium.
+
+**Optional CLI (heavy — avoid unless you already want Playwright):** `bun run preview:png <shortname>` requires `playwright` + Chromium. Do not add those for routine thumbs.
+
+Backfill existing production thumbs with curl if needed (see `docs/2026-09-05_homepage-grid-themes.md`).
 
 ## Chart modules (upstream-oriented)
 

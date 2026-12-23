@@ -1,0 +1,16 @@
+<article class="protein-post">
+  <h1>Where is that mutation?</h1>
+  <p>A protein variant is often written as a change at a numbered amino acid. A sequence tells us where that position sits along the chain; a three-dimensional model lets us explore where it sits in the folded protein.</p>
+  <p>Try it with <strong>human SEC61A1</strong>, the alpha subunit of the Sec61 protein-translocation channel. Enter a position to highlight its side chain and centre the model on it. The bundled model covers <strong>positions 6–468</strong> of the 476-residue reference; absent terminal positions are reported explicitly. The initial position, 80, is an arbitrary demonstration.</p>
+  <iframe id="sec61a-viewer" title="SEC61A1 interactive residue explorer" src="/dataviz/sec61a/viewer.html" height="850" loading="eager" allow="clipboard-write"></iframe>
+  <h2>From a sequence position to a place in space</h2>
+  <p>The sequence strip shows ten neighbours on either side of the selected amino acid. The highlighted letter is the reference residue: for example, a notation such as A123V describes alanine at position 123 being replaced by valine, provided the reference sequence actually has alanine there. This viewer locates the reference residue; it does not simulate the replacement.</p>
+  <p>Positions here refer to <a href="https://www.uniprot.org/uniprotkb/P61619/entry">UniProt P61619 (human SEC61A1)</a>, using one-based protein numbering. They are not genomic coordinates, coding-DNA positions, or positions in an alternative transcript. Check the accession and sequence before comparing a variant from another source.</p>
+  <h2>Read the model with its limits</h2>
+  <p>This is a <a href="https://swissmodel.expasy.org/repository/uniprot/P61619">SWISS-MODEL homology prediction</a> based on template 8do2.1.C of an individual protein, not an experimental structure of the full channel in its membrane environment. Flexible and uncertain regions may be misplaced. Spatial proximity is useful for illustrating a question, but does not establish a variant’s biological or clinical effect. The viewer’s colours are rendering colours, not a confidence scale.</p>
+  <p>Rendered with <a href="https://github.com/boscoh/jolecule">Bosco Ho’s Jolecule</a> (MIT licence). Model: SWISS-MODEL Repository, P61619, template 8do2.1.C, chain C, retrieved 21 November 2026; distributed unchanged under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. References: <a href="https://doi.org/10.1093/nar/gky427">Waterhouse et al. (2018)</a> and <a href="https://doi.org/10.1093/nar/gkw1132">Bienert et al. (2017)</a>. The local-file option accepts full-length AlphaFold models with the same reference sequence, chain A, positions 1–476.</p>
+</article>
+<script type="module" src="{{{typescript}}}"></script>
+<style>
+.protein-post{max-width:1100px;margin:0 auto;padding:0 12px 32px}.protein-post>p{max-width:76ch;line-height:1.6}.protein-post iframe{display:block;width:100%;border:1px solid #888;margin:24px 0;background:white}.protein-post h1{font-size:2rem}.protein-post h2{font-size:1.4rem}@media(max-width:600px){.protein-post iframe{height:980px}}
+</style>

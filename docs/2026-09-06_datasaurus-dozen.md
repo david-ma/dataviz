@@ -13,13 +13,13 @@ Educational post showing Matejka & Fitzmaurice’s Datasaurus Dozen: identical s
 | `src/views/content/datasaurus-dozen.hbs` | Page copy + grid + stats host |
 | `src/js/datasaurus-dozen.ts` | Load CSV, compute stats, draw Chart/d3 scatters |
 | `public/dataviz/datasaurus-dozen.csv` | Committed long-form data (`dataset,x,y`) |
-| `config/blogposts.ts` | Catalogue entry (`status: hold`) |
+| `config/blogposts.ts` | Catalogue entry (published; thumb added manually) |
 
 ## Design notes
 
 - Uses site `Chart` + `d3` from `./chart` (same pattern as wealth / sixseven), not Chart.js-the-library.
 - Data lives under `public/dataviz/` so deploy does not depend on the Dropbox-linked `data/` symlink.
-- Post starts as `hold` so the homepage stays clean until a preview PNG exists.
+- Homepage thumb: manual screenshot (do not require Playwright).
 
 ## Operator steps
 
@@ -33,11 +33,10 @@ bun dev
 # open http://127.0.0.1:1337/blog/datasaurus-dozen
 # Expect: stats table + 13 scatter panels (dino first). Not the example 404 fallback.
 
-# After visual check, capture homepage thumb (site must be running):
-bun run preview:png datasaurus-dozen
-
-# Then flip status to published in config/blogposts.ts
+# Homepage thumb: manual screenshot into public/images/ (prefer over Playwright).
+# Chart.exportPNG() / the chart download control also works in-browser.
 ```
+
 
 ## Known gotcha
 

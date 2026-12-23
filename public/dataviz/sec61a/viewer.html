@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEC61A1 residue explorer</title>
+<style>
+body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#222;background:#fff}main{padding:12px}form,.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}input,button{font:inherit;padding:6px}input[type=number]{width:6em}button{cursor:pointer}#protein{height:480px;position:relative;background:#111}#status{min-height:3em;margin:10px 0}details{margin:12px 0}#context{font-family:monospace;overflow-wrap:anywhere}mark{background:#ffdf66;color:#111;padding:3px} @media(max-width:600px){#protein{height:380px}}
+</style>
+<main>
+<form id="position-form"><label for="position">Amino-acid position (1–476)</label><input id="position" type="number" min="1" max="476" step="1" value="80" required><button id="highlight" disabled>Highlight &amp; centre</button><button type="button" id="overview" disabled>Whole protein</button></form>
+<p id="status" role="status" aria-live="polite">Loading SEC61A1…</p>
+<p id="model-credit">SWISS-MODEL prediction · chain C · coordinates for positions 6–468. Positions 1–5 and 469–476 are absent.</p>
+<p id="context" aria-label="Sequence around the selected residue"></p>
+<div id="protein" aria-label="Interactive three-dimensional SEC61A1 protein model"></div>
+<p>Drag to rotate; scroll to zoom. The selected residue has a labelled side chain. “Whole protein” keeps the selection and restores the overview.</p>
+<div class="actions"><button id="share" disabled>Copy position link</button><span id="share-status" role="status"></span></div>
+<details id="load-help"><summary>Load a downloaded SEC61A1 model</summary><p>To explore all 476 positions, download a full-length PDB from <a href="https://alphafold.ebi.ac.uk/entry/P61619" target="_blank" rel="noopener">AlphaFold P61619</a>, then open it here. The file stays in your browser. This explorer requires the human SEC61A1 sequence, chain A, numbered 1–476.</p><input id="model-file" type="file" accept=".pdb,.ent,text/plain" aria-label="SEC61A1 PDB file"></details>
+<noscript>This viewer requires JavaScript and WebGL.</noscript>
+</main>
+<script src="/vendor/jolecule/require.js"></script><script type="module" src="/dataviz/sec61a/viewer.js"></script>
+</html>

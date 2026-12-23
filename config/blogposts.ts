@@ -7,6 +7,15 @@ import type { Blogpost } from './blogpost-types.js'
  */
 export const blogposts: Blogpost[] = [
   {
+    shortname: "sec61a",
+    title: "Where is that mutation?",
+    category: "biology",
+    summary: "Explore human SEC61A1 in 3D and highlight any amino-acid position with Jolecule.",
+    image: "",
+    publish_date: "2026-11-16",
+    status: "hold",
+  },
+  {
     shortname: 'georgia',
     title: 'Which Georgia are you closest to?',
     category: 'interactive',
